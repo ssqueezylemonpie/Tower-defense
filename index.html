@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Medieval Defense</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="game-container">
+        <header>
+            <h1>MEDIEVAL DEFENSE</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="label">HP</span>
+                    <span id="lives-display">20</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Money</span>
+                    <span id="money-display">100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">WAVE</span>
+                    <span id="wave-display">1</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-layout">
+            <main>
+                <canvas id="game-canvas"></canvas>
+
+                <div id="game-over-overlay" class="hidden">
+                    <h2>SYSTEM FAILURE</h2>
+                    <button id="restart-btn">REBOOT SYSTEM</button>
+                </div>
+            </main>
+
+            <!-- Right Sidebar with Controls -->
+            <aside class="right-sidebar">
+                <div id="upgrade-panel" class="hidden">
+                    <h3 id="up-tower-name">Tower</h3>
+                    <div class="up-stats-grid">
+                        <div class="stat">💥 <span id="up-damage">10</span></div>
+                        <div class="stat">🎯 <span id="up-range">100</span></div>
+                        <div class="stat">⚡ <span id="up-speed">30</span></div>
+                    </div>
+
+                    <div class="upgrade-paths">
+                        <div class="upgrade-path">
+                            <div class="path-header">
+                                <span class="path-icon">💥</span>
+                                <span class="path-name">Damage</span>
+                                <span class="path-level" id="damage-level">0/5</span>
+                            </div>
+                            <button class="path-upgrade-btn" id="damage-upgrade-btn">
+                                <span class="btn-cost" id="damage-cost">50</span>
+                            </button>
+                        </div>
+
+                        <div class="upgrade-path">
+                            <div class="path-header">
+                                <span class="path-icon">🎯</span>
+                                <span class="path-name">Range</span>
+                                <span class="path-level" id="range-level">0/5</span>
+                            </div>
+                            <button class="path-upgrade-btn" id="range-upgrade-btn">
+                                <span class="btn-cost" id="range-cost">50</span>
+                            </button>
+                        </div>
+
+                        <div class="upgrade-path">
+                            <div class="path-header">
+                                <span class="path-icon">⚡</span>
+                                <span class="path-name">Speed</span>
+                                <span class="path-level" id="speed-level">0/5</span>
+                            </div>
+                            <button class="path-upgrade-btn" id="speed-upgrade-btn">
+                                <span class="btn-cost" id="speed-cost">50</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="sell-btn">Sell (+<span id="sell-value">0</span>)</button>
+                    <button id="close-up-btn">X</button>
+                </div>
+
+                <!-- Game Controls Bar -->
+                <div class="game-controls-bar">
+                    <button id="start-wave-btn" class="action-btn">Start Wave</button>
+                    <div class="game-settings">
+                        <button id="auto-start-btn" class="toggle-btn">Auto: OFF</button>
+                        <button id="speed-btn" class="toggle-btn">Speed: 1x</button>
+                        <button id="save-btn" class="toggle-btn">💾 Save</button>
+                        <button id="load-btn" class="toggle-btn">📁 Load</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Tower Selection -->
+        <div class="tower-selection">
+            <button class="tower-btn selected" data-type="basic">
+                <span class="tower-icon basic"></span>
+                <span class="tower-name">Archer</span>
+                <span class="tower-cost">50</span>
+            </button>
+            <button class="tower-btn" data-type="sniper">
+                <span class="tower-icon sniper"></span>
+                <span class="tower-name">Mage</span>
+                <span class="tower-cost">120</span>
+            </button>
+            <button class="tower-btn" data-type="cannon">
+                <span class="tower-icon cannon"></span>
+                <span class="tower-name">Cannon</span>
+                <span class="tower-cost">200</span>
+            </button>
+            <button class="tower-btn" data-type="rapid">
+                <span class="tower-icon rapid"></span>
+                <span class="tower-name">Ballista</span>
+                <span class="tower-cost">80</span>
+            </button>
+            <button class="tower-btn" data-type="lightning">
+                <span class="tower-icon lightning"></span>
+                <span class="tower-name">Tesla</span>
+                <span class="tower-cost">250</span>
+            </button>
+            <button class="tower-btn" data-type="ice">
+                <span class="tower-icon ice"></span>
+                <span class="tower-name">Frost</span>
+                <span class="tower-cost">150</span>
+            </button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
